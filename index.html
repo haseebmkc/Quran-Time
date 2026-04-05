@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuranTime | Premium Online Quran Academy</title>
+<meta name="description" content="Learn Quran with Tajweed, Translation, and Tafsir with expert-led one-to-one live classes. Book your free trial today!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --green:        #1a472a;
+  --green-mid:    #2d6b3a;
+  --gold:         #d4a574;
+  --gold-lt:      #e8c4a0;
+  --dark:         #0f1419;
+  --light:        #f8f9fb;
+  --light-mid:    #f0f4f9;
+  --txt:          #1a1f2e;
+  --txt-2:        #6b7280;
+  --border:       #e5e7eb;
+  --ok:           #10b981;
+  --warn:         #f59e0b;
+
+  /* fluid type — clamp(mobile, fluid, desktop) */
+  --t-xs:   clamp(0.7rem,  0.66rem + 0.18vw, 0.75rem);
+  --t-sm:   clamp(0.8rem,  0.75rem + 0.22vw, 0.9rem);
+  --t-base: clamp(0.9rem,  0.84rem + 0.27vw, 1rem);
+  --t-md:   clamp(1rem,    0.93rem + 0.36vw, 1.15rem);
+  --t-lg:   clamp(1.1rem,  0.98rem + 0.54vw, 1.35rem);
+  --t-xl:   clamp(1.25rem, 1.05rem + 0.89vw, 1.75rem);
+  --t-2xl:  clamp(1.5rem,  1.18rem + 1.43vw, 2.25rem);
+  --t-3xl:  clamp(1.8rem,  1.3rem  + 2.23vw, 2.9rem);
+  --t-4xl:  clamp(2rem,    1.4rem  + 2.86vw, 3.5rem);
+
+  /* fluid space */
+  --sp-xs:  clamp(0.4rem,  0.3rem  + 0.45vw, 0.6rem);
+  --sp-sm:  clamp(0.75rem, 0.6rem  + 0.67vw, 1rem);
+  --sp-md:  clamp(1rem,    0.8rem  + 0.89vw, 1.5rem);
+  --sp-lg:  clamp(1.5rem,  1.1rem  + 1.78vw, 2.5rem);
+  --sp-xl:  clamp(2.5rem,  1.8rem  + 3.13vw, 4.5rem);
+  --sp-2xl: clamp(3.5rem,  2.5rem  + 4.46vw, 6rem);
+
+  --radius: 14px;
+  --ease:   cubic-bezier(.4,0,.2,1);
+  --tr:     .3s var(--ease);
+  --sh-sm:  0 1px 3px rgba(0,0,0,.08);
+  --sh-md:  0 4px 12px rgba(0,0,0,.10);
+  --sh-lg:  0 12px 32px rgba(0,0,0,.12);
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%;-webkit-text-size-adjust:100%}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--txt);line-height:1.65;overflow-x:hidden}
+img,svg{max-width:100%;height:auto;display:block}
+ul{list-style:none}
+a{color:var(--gold);text-decoration:none;transition:color var(--tr)}
+a:hover{color:var(--gold-lt)}
+button{font-family:inherit;cursor:pointer}
+
+/* ─── CONTAINER ──────────────────────────────────────────── */
+.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+
+/* ─── TYPE ───────────────────────────────────────────────── */
+h1{font-family:'Playfair Display',serif;font-size:var(--t-4xl);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+h2{font-family:'Playfair Display',serif;font-size:var(--t-3xl);font-weight:700;line-height:1.18}
+h3{font-family:'Playfair Display',serif;font-size:var(--t-xl); font-weight:700;line-height:1.25}
+h4{font-family:'Playfair Display',serif;font-size:var(--t-lg); font-weight:700;line-height:1.3}
+p{font-size:var(--t-base);color:var(--txt-2);line-height:1.75}
+small{font-size:var(--t-xs)}
+
+/* ─── BUTTONS ────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+  padding:.72em 1.6em;border-radius:8px;font-weight:600;font-size:var(--t-sm);
+  border:2px solid transparent;transition:var(--tr);white-space:nowrap;line-height:1}
+.btn-gold{background:linear-gradient(135deg, var(--green), #0a1f11);color:var(--gold-lt);
+  border:1px solid var(--gold);box-shadow:0 10px 20px rgba(0,0,0,0.15)}
+.btn-gold:hover{background:var(--gold);color:var(--green);transform:translateY(-2px);box-shadow:0 15px 30px rgba(212,165,116,0.25)}
+.btn-outline{border-color:var(--gold);color:var(--gold);background:transparent}
+.btn-outline:hover{background:var(--gold);color:var(--green)}
+.btn-lg{font-size:var(--t-base);padding:.85em 2.1em}
+.btn-block{width:100%;display:flex}
+.btn:disabled{cursor:not-allowed;opacity:0.8;background:var(--green);color:var(--gold-lt) !important}
+
+/* ─── HEADER ─────────────────────────────────────────────── */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:1000;height:clamp(60px,8vh,76px);
+  display:flex;align-items:center;
+  background:rgba(248,249,251,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);transition:height var(--tr),box-shadow var(--tr)}
+.hdr.scrolled{height:clamp(52px,6vh,64px);box-shadow:var(--sh-md)}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{display:flex;align-items:center;gap:.5rem;font-size:var(--t-md);font-weight:700;color:var(--green);flex-shrink:0;z-index:1001}
+.logo i{color:var(--gold);font-size:1.1em}
+.nav-list{display:flex;align-items:center;gap:clamp(.8rem,2.2vw,2rem)}
+.nav-list a{font-size:var(--t-sm);font-weight:500;color:var(--txt);position:relative}
+.nav-list a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s var(--ease)}
+.nav-list a:hover{color:var(--green)}.nav-list a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001;background:none;border:none}
+.hamburger span{display:block;width:24px;height:3px;background:var(--green);border-radius:3px;transition:var(--tr)}
+.hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero{min-height:clamp(520px,80vh,880px);padding-block:clamp(5.5rem,10vh,8rem) clamp(3rem,6vh,5rem);
+  background:linear-gradient(140deg,#f8f9fb 0%,#f0f4f9 55%,#e6ecf2 100%);
+  position:relative;overflow:hidden;margin-top:clamp(60px,8vh,76px)}
+.hero::before{content:'';position:absolute;top:-120px;right:-120px;
+  width:clamp(360px,50vw,700px);height:clamp(360px,50vw,700px);
+  background:radial-gradient(circle,rgba(212,165,116,.13) 0%,transparent 68%);
+  border-radius:50%;pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-80px;
+  width:clamp(200px,30vw,400px);height:clamp(200px,30vw,400px);
+  background:radial-gradient(circle,rgba(26,71,42,.07) 0%,transparent 68%);
+  border-radius:50%;pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:var(--sp-xl);align-items:center;position:relative;z-index:2}
+.hero-text{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:var(--t-xs);font-weight:600;
+  color:var(--gold);text-transform:uppercase;letter-spacing:.12em;
+  background:rgba(212,165,116,.1);border:1px solid rgba(212,165,116,.3);
+  padding:.4em 1em;border-radius:99px;margin-bottom:var(--sp-sm)}
+.hero h1{color:var(--green);margin-bottom:var(--sp-md)}
+.grad{background:linear-gradient(135deg,var(--gold) 0%,var(--green-mid) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:var(--t-md);max-width:52ch;margin-inline:auto;margin-bottom:var(--sp-lg)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.5vw,.875rem);
+  margin-bottom:var(--sp-lg);padding-bottom:var(--sp-lg);border-bottom:2px solid var(--border)}
+.gstat{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);
+  padding:clamp(.6rem,1.5vw,1rem) clamp(.4rem,1vw,.75rem);border-radius:12px;text-align:center;transition:var(--tr)}
+.gstat:hover{background:#fff;transform:translateY(-3px);box-shadow:var(--sh-md)}
+.gstat-n{font-family:'Playfair Display',serif;font-size:var(--t-2xl);color:var(--gold);font-weight:700;line-height:1}
+.gstat-l{font-size:var(--t-xs);color:var(--txt-2);margin-top:.35rem;line-height:1.3}
+.hero-btns{display:flex;gap:var(--sp-sm);flex-direction:column;align-items:stretch}
+
+/* hero visual */
+.hero-visual{display:none;position:relative;height:clamp(300px,38vw,460px)}
+.fcard{position:absolute;background:#fff;border-radius:14px;padding:clamp(.75rem,1.5vw,1.25rem);
+  box-shadow:var(--sh-lg);text-align:center;min-width:clamp(110px,14vw,160px);transition:var(--tr)}
+.fcard:hover{transform:translateY(-4px)}
+.fcard-ico{font-size:clamp(1.25rem,2vw,1.75rem);color:var(--gold);margin-bottom:.4rem}
+.fcard h3{font-size:var(--t-sm);margin-bottom:.2rem;color:var(--green)}
+.fcard p{font-size:var(--t-xs);margin:0}
+.fc1{top:8%;left:4%;animation:fl 3.2s ease-in-out infinite}
+.fc2{top:38%;right:4%;animation:fl 3.2s ease-in-out infinite 1.1s}
+.fc3{bottom:8%;left:22%;animation:fl 3.2s ease-in-out infinite 2.2s}
+
+/* ─── SECTION BASE ───────────────────────────────────────── */
+.sec{padding-block:var(--sp-2xl)}
+.sec-hd{text-align:center;margin-bottom:var(--sp-xl)}
+.sec-hd h2{color:var(--green);margin-bottom:var(--sp-xs)}
+.sec-hd p{font-size:var(--t-md);max-width:52ch;margin-inline:auto}
+
+/* ─── HIGHLIGHTS BAR ─────────────────────────────────────── */
+.highlights{background:linear-gradient(135deg,#f8f9fb,#f0f4f9)}
+.hl-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-md)}
+.hl-card{background:#fff;padding:var(--sp-md);border-radius:var(--radius);
+  border:1px solid var(--border);box-shadow:var(--sh-sm);text-align:center;transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1);position:relative;overflow:hidden;z-index:1}
+.hl-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 100%);opacity:0;z-index:-1;transition:all 0.6s var(--ease)}
+.hl-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 20px 40px rgba(26, 71, 42, 0.15);border-color:transparent}
+.hl-card:hover::before{opacity:1}
+.hl-card:hover h3,.hl-card:hover p{color:#fff}
+.hl-card:hover .hl-ico{color:var(--gold-lt);transform:scale(1.1) rotate(5deg)}
+.hl-ico{font-size:var(--t-3xl);color:var(--gold);margin-bottom:var(--sp-xs);line-height:1;transition:all 0.6s var(--ease)}
+.hl-card h3{font-size:var(--t-lg);color:var(--green);margin-bottom:var(--sp-xs);transition:var(--tr)}
+.hl-card p{font-size:var(--t-sm);transition:var(--tr)}
+
+/* ─── COURSES ────────────────────────────────────────────── */
+.courses-bg{background:#fff}
+.c-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-md)}
+.c-card{background:#fff;border:1px solid var(--border);border-radius:20px;
+  padding:var(--sp-md);position:relative;display:flex;flex-direction:column;transition:all 0.6s var(--ease);overflow:hidden;z-index:1;box-shadow:var(--sh-sm)}
+.c-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 10% 10%,rgba(212,165,116,0.05) 0%,transparent 50%);opacity:0;z-index:-1;transition:all 0.6s var(--ease)}
+.c-card:hover{transform:translateY(-12px);box-shadow:0 20px 40px rgba(0, 0, 0, 0.08);border-color:var(--gold)}
+.c-card:hover::before{opacity:1}
+.c-card.star{border-color:var(--gold);background:linear-gradient(135deg,rgba(212,165,116,0.05),transparent);box-shadow:var(--sh-md)}
+.c-badge{position:absolute;top:.875rem;right:.875rem;background:var(--green);color:#fff;
+  padding:.3em 1em;border-radius:99px;font-size:var(--t-xs);font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+.c-pop{position:absolute;top:0;left:0;background:linear-gradient(135deg,#d4a574 0%,#c49a6c 100%);color:#4a3728;
+  padding:.45rem .9rem;border-radius:0 0 16px 0;font-family:'Playfair Display',serif;font-size:.75rem;font-weight:700;
+  font-style:italic;letter-spacing:0.8px;display:flex;align-items:center;gap:.4rem;box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
+  z-index:25;border-right:1px solid rgba(255, 255, 255, 0.2);border-bottom:1px solid rgba(255, 255, 255, 0.2);overflow:hidden;white-space:nowrap;line-height:1}
+.c-pop::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(to right,transparent,rgba(255,255,255,0.3),transparent);transform:skewX(-20deg);animation:shimmer 5s infinite linear}
+.c-pop i{font-size:0.9rem;color:#4a3728;animation:rotate-star 8s linear infinite}
+.c-ico{width:60px;height:60px;background:#f8f9fb;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:var(--t-2xl);color:var(--gold);margin-bottom:var(--sp-sm);transition:all 0.6s var(--ease);box-shadow:inset 0 2px 4px rgba(0,0,0,0.02)}
+.c-card:hover .c-ico{background:#fff;box-shadow:0 8px 20px rgba(212,165,116,0.15);transform:scale(1.05)}
+.c-card h3{font-size:var(--t-xl);color:var(--green);margin-bottom:var(--sp-xs);font-family:'Playfair Display',serif}
+.c-desc{font-size:var(--t-sm);margin-bottom:var(--sp-sm);color:var(--txt-2);line-height:1.7}
+.c-list{flex-grow:1;display:flex;flex-direction:column;gap:var(--sp-xs);margin-bottom:var(--sp-md)}
+.c-list li{display:flex;align-items:center;gap:.5rem;font-size:var(--t-sm);color:var(--txt)}
+.c-list i{color:var(--ok);flex-shrink:0}
+.c-dur{background:#fdfdfd;border:1px solid var(--border);color:var(--txt-2);padding:.6rem;border-radius:10px;
+  font-size:var(--t-xs);font-weight:600;text-align:center;margin-top:auto;transition:var(--tr)}
+.c-card:hover .c-dur{border-color:var(--gold-lt);color:var(--green)}
+
+/* ─── WHY US ─────────────────────────────────────────────── */
+.whyus{background:var(--light-mid)}
+.f-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-md)}
+.f-card{background:#fff;padding:var(--sp-md);border-radius:var(--radius);
+  border:1px solid var(--border);text-align:center;transition:var(--tr)}
+.f-card:hover{border-color:var(--gold);box-shadow:var(--sh-md);transform:translateY(-4px)}
+.f-ico{font-size:var(--t-3xl);color:var(--gold);margin-bottom:var(--sp-xs);line-height:1}
+.f-card h3{font-size:var(--t-lg);color:var(--green);margin-bottom:var(--sp-xs)}
+.f-card p{font-size:var(--t-sm)}
+.parent-note{grid-column:1/-1;background:linear-gradient(135deg,rgba(26, 71, 42, 0.96) 0%,rgba(15, 20, 25, 0.98) 100%);
+  color:#fff;padding:var(--sp-lg);border-radius:var(--radius);border:1px solid rgba(212, 165, 116, 0.3);
+  border-left:8px solid var(--gold);box-shadow:0 15px 35px rgba(0, 0, 0, 0.25);
+  display:flex;flex-direction:column;gap:var(--sp-md);margin-top:var(--sp-xl);margin-bottom:var(--sp-2xl);backdrop-filter:blur(10px)}
+.parent-note h4{color:var(--gold);font-size:var(--t-lg);font-family:'Playfair Display',serif;letter-spacing:1px}
+.parent-note p{color:rgba(255,255,255,.9);font-size:var(--t-sm);line-height:1.8}
+.pn-ico{font-size:var(--t-3xl);line-height:1;color:var(--gold-lt);background:rgba(212,165,116,0.1);width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+
+/* ─── PRICING ────────────────────────────────────────────── */
+.pricing-bg{background:linear-gradient(135deg,#f8f9fb,#f0f4f9)}
+.p-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-md)}
+.p-card{background:#fff;padding:var(--sp-lg);border-radius:var(--radius);
+  border:1px solid var(--border);text-align:center;position:relative;
+  display:flex;flex-direction:column;transition:all 0.6s var(--ease);z-index:1}
+.p-card:hover{border-color:var(--gold);box-shadow:0 25px 50px rgba(0, 0, 0, 0.12);transform:translateY(-15px)}
+.p-card.star{border-color:var(--gold);box-shadow:var(--sh-md);transform:scale(1.03)}
+.p-card.star:hover{transform:translateY(-15px) scale(1.05)}
+.p-pop{position:absolute;top:0;left:0;background:linear-gradient(135deg,#d4a574 0%,#c49a6c 100%);color:#4a3728;
+  padding:.5rem 1rem;border-radius:0 0 14px 0;font-family:'Playfair Display',serif;font-size:.7rem;font-weight:700;
+  font-style:italic;letter-spacing:0.8px;display:flex;align-items:center;gap:.35rem;box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);overflow:hidden;white-space:nowrap;line-height:1}
+.p-pop::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(to right,transparent,rgba(255,255,255,0.3),transparent);transform:skewX(-20deg);animation:shimmer 5s infinite linear}
+.p-pop i{font-size:0.8rem;color:#4a3728;animation:rotate-star 8s linear infinite}
+.p-card h3{font-size:var(--t-xl);color:var(--green);margin-bottom:var(--sp-sm);font-family:'Playfair Display',serif}
+.p-price-row{display:flex;align-items:baseline;justify-content:center;gap:.4rem;flex-wrap:wrap;margin-bottom:.2rem}
+.p-amt{font-family:'Playfair Display',serif;font-size:var(--t-3xl);color:var(--gold);font-weight:700;line-height:1}
+.p-cur{font-size:var(--t-sm);color:var(--txt-2)}
+.p-alt{opacity:.65;margin-bottom:var(--sp-sm);padding-top:.5rem;border-top:1px solid var(--border);width:80%;margin-inline:auto}
+.p-sess{font-size:var(--t-sm);color:var(--green);margin-bottom:var(--sp-sm);display:flex;align-items:center;justify-content:center;gap:.4rem;font-weight:600;background:var(--light);padding:.5rem;border-radius:8px}
+.p-feat{text-align:left;flex-grow:1;display:flex;flex-direction:column;gap:var(--sp-xs);margin-top:var(--sp-md);margin-bottom:var(--sp-md);padding-top:var(--sp-md);border-top:1px solid var(--border)}
+.p-feat li{display:flex;align-items:flex-start;gap:.5rem;font-size:var(--t-sm);color:var(--txt)}
+.p-feat i{color:var(--ok);flex-shrink:0}
+
+/* ─── TESTIMONIALS ───────────────────────────────────────── */
+.testi{background:#fff}
+.t-wrap{position:relative;overflow:hidden;border-radius:var(--radius)}
+.t-track{display:flex;transition:transform .55s var(--ease)}
+.t-track > *{min-width:100%;flex:0 0 100%}
+.t-card{background:var(--light);padding:var(--sp-lg);border-radius:var(--radius);border:1px solid var(--border)}
+.stars{color:var(--gold);font-size:var(--t-lg);margin-bottom:var(--sp-sm);letter-spacing:.1em}
+.t-text{font-size:var(--t-base);font-style:italic;color:var(--txt-2);margin-bottom:var(--sp-md);line-height:1.8}
+.t-auth{display:flex;align-items:center;gap:.875rem}
+.t-av{width:clamp(40px,5vw,52px);height:clamp(40px,5vw,52px);border-radius:50%;
+  background:var(--gold);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:var(--t-sm);font-weight:700;flex-shrink:0}
+.t-name{font-weight:600;color:var(--green);font-size:var(--t-sm)}
+.t-loc{font-size:var(--t-xs);color:var(--txt-2)}
+.t-btn{position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(212,165,116,.9);color:#fff;border:none;
+  width:clamp(36px,5vw,46px);height:clamp(36px,5vw,46px);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:var(--t-base);cursor:pointer;transition:var(--tr);z-index:5}
+.t-btn:hover{background:var(--gold)}
+.t-btn.prev{left:.625rem}
+.t-btn.next{right:.625rem}
+
+/* ─── FAQ ────────────────────────────────────────────────── */
+.faq-bg{background:var(--light-mid)}
+.faq-inner{max-width:760px;margin-inline:auto}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:.75rem;overflow:hidden;transition:var(--tr)}
+.faq-item.open{border-color:var(--gold);box-shadow:var(--sh-md)}
+.faq-q{padding:var(--sp-md);display:flex;justify-content:space-between;align-items:center;
+  gap:.875rem;cursor:pointer;user-select:none;transition:background var(--tr)}
+.faq-q:hover{background:var(--light)}
+.faq-item.open .faq-q{background:linear-gradient(135deg,rgba(212,165,116,.05),transparent);border-bottom:1px solid var(--border)}
+.faq-q h4{font-size:var(--t-base);color:var(--green);margin:0}
+.faq-ico{width:1.75rem;height:1.75rem;border-radius:50%;background:var(--light);
+  display:flex;align-items:center;justify-content:center;color:var(--gold);
+  flex-shrink:0;font-size:var(--t-xs);transition:var(--tr)}
+.faq-item.open .faq-ico{transform:rotate(180deg);background:rgba(212,165,116,.15)}
+.faq-a{max-height:0;overflow:hidden;transition:all .4s var(--ease);padding:0 var(--sp-md)}
+.faq-item.open .faq-a{max-height:400px;padding:var(--sp-md)}
+.faq-a p{font-size:var(--t-sm);line-height:1.75}
+
+/* ─── CTA ────────────────────────────────────────────────── */
+.cta-sec{padding-block:var(--sp-xl)}
+.cta-box{background:linear-gradient(135deg,var(--green),var(--green-mid));
+  border-radius:20px;padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3.5rem);text-align:center}
+.cta-box h2{color:#fff;margin-bottom:var(--sp-sm)}
+.cta-box p{color:rgba(255,255,255,.88);font-size:var(--t-md);max-width:52ch;margin-inline:auto;margin-bottom:var(--sp-lg)}
+
+/* ─── NEWSLETTER ─────────────────────────────────────────── */
+.nl{background:#fff}
+.nl-inner{text-align:center;max-width:580px;margin-inline:auto}
+.nl-inner h3{color:var(--green);margin-bottom:var(--sp-xs)}
+.nl-inner > p{margin-bottom:var(--sp-md)}
+.nl-form{display:flex;gap:.625rem;flex-direction:column}
+.nl-form input{flex:1;padding:.75rem 1rem;border:2px solid var(--border);border-radius:8px;
+  font-size:var(--t-sm);font-family:inherit;transition:var(--tr);width:100%}
+.nl-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,165,116,.12)}
+.nl-note{font-size:var(--t-xs);margin-top:var(--sp-xs)}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+.ft{background:var(--dark);color:#fff;padding-block:clamp(2.5rem,5vw,4rem) clamp(1rem,2vw,1.5rem)}
+.ft-grid{display:grid;grid-template-columns:1fr;gap:var(--sp-lg);margin-bottom:var(--sp-lg)}
+.ft-col h3,.ft-col h4{color:#fff;font-size:var(--t-base);margin-bottom:var(--sp-sm);font-weight:600}
+.ft-col p{font-size:var(--t-sm);color:rgba(255,255,255,.78);line-height:1.75}
+.ft-col a{color:var(--gold);font-size:var(--t-sm);transition:color var(--tr)}
+.ft-col a:hover{color:var(--gold-lt)}
+.ft-col ul li{margin-bottom:var(--sp-xs)}
+.socials{display:flex;gap:.75rem;margin-top:var(--sp-sm);flex-wrap:wrap}
+.socials a{width:2.25rem;height:2.25rem;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.1);border-radius:50%;color:#fff;font-size:var(--t-sm);transition:var(--tr)}
+.socials a:hover{background:var(--gold);color:#fff}
+.ft-bot{border-top:1px solid rgba(255,255,255,.1);padding-top:var(--sp-sm);
+  text-align:center;font-size:var(--t-xs);color:rgba(255,255,255,.65)}
+
+/* ─── MODALS ─────────────────────────────────────────────── */
+.modal{display:none;position:fixed;inset:0;z-index:2000;align-items:center;justify-content:center;padding:var(--sp-md)}
+.modal.on{display:flex}
+.m-bg{position:absolute;inset:0;background:rgba(0,0,0,.6);cursor:pointer}
+.m-box{background:#fff;border-radius:var(--radius);padding:clamp(1.25rem,4vw,2rem);
+  max-width:min(520px,100%);width:100%;max-height:85vh;overflow-y:auto;
+  position:relative;z-index:2001;animation:sd .4s cubic-bezier(0.16, 1, 0.3, 1)}
+.m-close{position:absolute;top:1rem;right:1rem;background:var(--light);border:none;
+  width:2.2rem;height:2.2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:var(--t-base);color:var(--txt);cursor:pointer;transition:var(--tr);z-index:10}
+.m-close:hover{background:var(--gold);color:#fff}
+.m-hd{text-align:center;margin-bottom:var(--sp-lg);padding-right:2rem}
+.m-hd h2{font-size:var(--t-xl);color:var(--green);margin-bottom:var(--sp-xs)}
+.m-hd p{font-size:var(--t-sm)}
+
+/* forms inside modals */
+.fg{margin-bottom:var(--sp-md)}
+.fg label{display:block;margin-bottom:.375rem;font-weight:600;font-size:var(--t-sm);color:var(--txt)}
+.fg input,.fg select,.fg textarea{width:100%;padding:.625rem .875rem;
+  border:2px solid var(--border);border-radius:8px;font-size:var(--t-sm);font-family:inherit;transition:var(--tr)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,165,116,.12)}
+.fg textarea{resize:vertical;min-height:100px}
+.chk-grp{display:flex;gap:.875rem;flex-wrap:wrap}
+.chk-lbl{display:flex;align-items:center;gap:.4rem;font-size:var(--t-sm);cursor:pointer;user-select:none}
+.chk-lbl input{width:auto;cursor:pointer}
+
+/* ─── NOTIFICATION ───────────────────────────────────────── */
+.notif{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);
+  background:var(--ok);color:#fff;padding:1rem 1.25rem;border-radius:8px;
+  box-shadow:var(--sh-lg);z-index:3000;transition:bottom .4s var(--ease);
+  max-width:min(92vw,480px);font-size:var(--t-sm);white-space:nowrap}
+.notif.on{bottom:1.875rem}
+.notif-inner{display:flex;align-items:center;gap:.75rem}
+.notif i{font-size:var(--t-md);flex-shrink:0}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes sd{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{left:-100%}100%{left:300%}}
+@keyframes rotate-star{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ─── REVEAL ─────────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rv.show{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+
+/* tiny phones */
+@media(max-width:400px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .gstat-n{font-size:var(--t-xl)}
+}
+
+/* mobile nav */
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-list{
+    position:fixed;inset:0;background:rgba(248,249,251,.97);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    flex-direction:column;justify-content:center;align-items:center;
+    gap:var(--sp-lg);transform:translateX(100%);transition:transform .35s var(--ease);z-index:999}
+  .nav-list.open{transform:none}
+  .nav-list a{font-size:var(--t-xl)}
+  .nav-list .btn{font-size:var(--t-md);padding:.875em 2.2em}
+}
+
+/* phablet + */
+@media(min-width:520px){
+  .hero-btns{flex-direction:row;justify-content:center}
+  .hl-grid{grid-template-columns:repeat(2,1fr)}
+  .c-grid{grid-template-columns:repeat(2,1fr)}
+  .f-grid{grid-template-columns:repeat(2,1fr)}
+  .p-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:repeat(2,1fr)}
+  .nl-form{flex-direction:row}
+}
+
+/* tablet */
+@media(min-width:768px){
+  .hero-inner{grid-template-columns:1fr 1fr}
+  .hero-text{text-align:left}
+  .hero p{margin-inline:0}
+  .hero-btns{justify-content:flex-start}
+  .hero-visual{display:block}
+  .parent-note{flex-direction:row;align-items:flex-start;text-align:left}
+}
+
+/* desktop */
+@media(min-width:1024px){
+  .hl-grid{grid-template-columns:repeat(4,1fr)}
+  .c-grid{grid-template-columns:repeat(3,1fr)}
+  .f-grid{grid-template-columns:repeat(3,1fr)}
+  .p-grid{grid-template-columns:repeat(3,1fr)}
+  .ft-grid{grid-template-columns:repeat(4,1fr)}
+  .hero-inner{gap:var(--sp-2xl)}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ HEADER ══ -->
+<header class="hdr" id="hdr">
+  <nav class="nav wrap">
+    <a href="#" class="logo"><i class="fas fa-book-quran"></i> QuranTime</a>
+    <ul class="nav-list" id="navList">
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#whyus">Why Us</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><button class="btn btn-gold" onclick="openModal('trialModal')">Book Free Trial</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════ HERO ════ -->
+<section class="hero">
+  <div class="hero-inner wrap">
+    <div class="hero-text">
+      <div class="eyebrow"><i class="fas fa-star"></i> Trusted by 500+ Families</div>
+      <h1>Master the Quran with <span class="grad">Expert Teachers</span></h1>
+      <p>One-to-one personalized live classes in a safe, engaging online environment. Transform your child's Islamic education today.</p>
+      <div class="hero-stats">
+        <div class="gstat"><div class="gstat-n" data-target="500">0</div><div class="gstat-l">Active Students</div></div>
+        <div class="gstat"><div class="gstat-n" data-target="98">0</div><div class="gstat-l">% Satisfaction</div></div>
+        <div class="gstat"><div class="gstat-n" data-target="15">0</div><div class="gstat-l">Expert Teachers</div></div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-gold btn-lg" onclick="openModal('trialModal')">Start Free Trial</button>
+        <a href="#courses" class="btn btn-outline btn-lg">Explore Courses</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="fcard fc1"><div class="fcard-ico"><i class="fas fa-quran"></i></div><h3>Tajweed</h3><p>Perfect pronunciation</p></div>
+      <div class="fcard fc2"><div class="fcard-ico"><i class="fas fa-book-open"></i></div><h3>Translation</h3><p>Deep understanding</p></div>
+      <div class="fcard fc3"><div class="fcard-ico"><i class="fas fa-lightbulb"></i></div><h3>Tafsir</h3><p>Complete meaning</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ HIGHLIGHTS ══ -->
+<section class="highlights sec">
+  <div class="wrap">
+    <div class="hl-grid">
+      <div class="hl-card rv"><div class="hl-ico"><i class="fas fa-clock"></i></div><h3>Flexible Timing</h3><p>Evening &amp; weekend classes suited to your schedule</p></div>
+      <div class="hl-card rv"><div class="hl-ico"><i class="fas fa-user-tie"></i></div><h3>Expert Teachers</h3><p>Qualified instructors with years of experience</p></div>
+      <div class="hl-card rv"><div class="hl-ico"><i class="fas fa-lock"></i></div><h3>Safe Environment</h3><p>Secure &amp; supervised one-to-one sessions</p></div>
+      <div class="hl-card rv"><div class="hl-ico"><i class="fas fa-graduation-cap"></i></div><h3>Progress Tracking</h3><p>Weekly reports and personalised feedback</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ COURSES ══ -->
+<section id="courses" class="courses-bg sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><h2>Our Learning Pathways</h2><p>Structured courses for every level</p></div>
+    <div class="c-grid">
+      <!-- Beginner -->
+      <div class="c-card rv">
+        <div class="c-badge">Beginner</div>
+        <div class="c-ico"><i class="fas fa-seedling"></i></div>
+        <h3>Foundation</h3>
+        <p class="c-desc">Perfect for beginners starting their Quran journey</p>
+        <ul class="c-list">
+          <li><i class="fas fa-check"></i>Noorani Qaida / Tajweedi Qaida</li>
+          <li><i class="fas fa-check"></i>Multiple Surah &amp; Ahadees Reading and Memorisation</li>
+        </ul>
+        <div class="c-dur">Duration: 3–6 months</div>
+      </div>
+      <!-- Intermediate -->
+      <div class="c-card star rv">
+        <div class="c-badge">Intermediate</div>
+        <div class="c-pop"><i class="fas fa-star"></i> Most Popular</div>
+        <div class="c-ico"><i class="fas fa-book-open"></i></div>
+        <h3>Quran Understanding</h3>
+        <p class="c-desc">Deepen your connection with the Quran</p>
+        <ul class="c-list">
+          <li><i class="fas fa-check"></i>Quran Reading</li>
+          <li><i class="fas fa-check"></i>Quran Translation</li>
+          <li><i class="fas fa-check"></i>40 Ahadees</li>
+        </ul>
+        <div class="c-dur">Duration: 6–12 months</div>
+      </div>
+      <!-- Advanced -->
+      <div class="c-card rv">
+        <div class="c-badge">Advanced</div>
+        <div class="c-ico"><i class="fas fa-crown"></i></div>
+        <h3>Advanced Studies</h3>
+        <p class="c-desc">Master the Quran with deep knowledge</p>
+        <ul class="c-list">
+          <li><i class="fas fa-check"></i>Tafsir Quran (Full or Selected)</li>
+          <li><i class="fas fa-check"></i>Tajweed Quran</li>
+          <li><i class="fas fa-check"></i>Qasas ul Ambiya</li>
+        </ul>
+        <div class="c-dur">Duration: 12–24 months</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ WHY US ══ -->
+<section id="whyus" class="whyus sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><h2>Why 500+ Families Trust Us</h2><p>Experience the difference of quality Islamic education</p></div>
+    <div class="f-grid">
+      <div class="f-card rv"><div class="f-ico"><i class="fas fa-handshake"></i></div><h3>One-to-One Classes</h3><p>Personalised attention tailored to your child's pace and learning style</p></div>
+      <div class="f-card rv"><div class="f-ico"><i class="fas fa-medal"></i></div><h3>Certified Teachers</h3><p>Qualified instructors with Islamic education credentials</p></div>
+      <div class="f-card rv"><div class="f-ico"><i class="fas fa-clock"></i></div><h3>Flexible Schedule</h3><p>Evening and weekend slots to fit your family's routine</p></div>
+      <div class="f-card rv"><div class="f-ico"><i class="fas fa-chart-line"></i></div><h3>Weekly Reports</h3><p>Detailed progress updates and feedback every week</p></div>
+      <div class="f-card rv"><div class="f-ico"><i class="fas fa-shield-alt"></i></div><h3>Safe Environment</h3><p>Secure platform with option for parent supervision</p></div>
+      <div class="f-card rv"><div class="f-ico"><i class="fas fa-laugh"></i></div><h3>Engaging Sessions</h3><p>Interactive 30-minute classes designed for learning and fun</p></div>
+      <!-- Parental note spanning all cols -->
+      <div class="parent-note rv">
+        <div class="pn-ico"><i class="fas fa-user-shield"></i></div>
+        <div>
+          <h4>Parental Guidance &amp; Supervision</h4>
+          <p><strong>Note for children aged 4–8 years:</strong> Parents are strongly recommended to attend the class with their child at the beginning of the course until the child feels comfortable and confident with the teacher.</p>
+          <p style="margin-top:.5rem">Any parent is welcome to join their child's one-on-one class at any time to observe and supervise the session. Your child's comfort and security are our highest priority.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ PRICING ══ -->
+<section id="pricing" class="pricing-bg sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><h2>Simple, Transparent Pricing</h2><p>Choose the plan that works for your family</p></div>
+    <div class="p-grid">
+      <!-- Basic -->
+      <div class="p-card rv">
+        <h3>Basic</h3>
+        <div class="p-price-row"><span class="p-amt">£35</span><span class="p-cur">/ month (UK)</span></div>
+        <div class="p-price-row p-alt"><span class="p-amt">$40</span><span class="p-cur">/ month (US)</span></div>
+        <div class="p-sess"><i class="fas fa-video"></i> 2 Classes per Week</div>
+        <button class="btn btn-outline btn-block" onclick="openModal('enrollModal','Basic')">Get Started</button>
+        <ul class="p-feat">
+          <li><i class="fas fa-check"></i>One-to-one classes</li>
+          <li><i class="fas fa-check"></i>Flexible timing</li>
+          <li><i class="fas fa-check"></i>Monthly progress reports</li>
+          <li><i class="fas fa-check"></i>Parent supervision allowed</li>
+        </ul>
+      </div>
+      <!-- Standard -->
+      <div class="p-card star rv">
+        <div class="p-pop"><i class="fas fa-star"></i> Most Popular</div>
+        <h3>Standard</h3>
+        <div class="p-price-row"><span class="p-amt">£45</span><span class="p-cur">/ month (UK)</span></div>
+        <div class="p-price-row p-alt"><span class="p-amt">$50</span><span class="p-cur">/ month (US)</span></div>
+        <div class="p-sess"><i class="fas fa-video"></i> 3 Classes per Week</div>
+        <button class="btn btn-gold btn-block" onclick="openModal('enrollModal','Standard')">Get Started</button>
+        <ul class="p-feat">
+          <li><i class="fas fa-check"></i>One-to-one classes</li>
+          <li><i class="fas fa-check"></i>Flexible timing</li>
+          <li><i class="fas fa-check"></i>Weekly progress reports</li>
+          <li><i class="fas fa-check"></i>Parent supervision allowed</li>
+        </ul>
+      </div>
+      <!-- Intensive -->
+      <div class="p-card rv">
+        <h3>Intensive</h3>
+        <div class="p-price-row"><span class="p-amt">£65</span><span class="p-cur">/ month (UK)</span></div>
+        <div class="p-price-row p-alt"><span class="p-amt">$75</span><span class="p-cur">/ month (US)</span></div>
+        <div class="p-sess"><i class="fas fa-video"></i> 5 Classes per Week</div>
+        <button class="btn btn-outline btn-block" onclick="openModal('enrollModal','Intensive')">Get Started</button>
+        <ul class="p-feat">
+          <li><i class="fas fa-check"></i>One-to-one classes</li>
+          <li><i class="fas fa-check"></i>Priority scheduling</li>
+          <li><i class="fas fa-check"></i>Bi-weekly progress reports</li>
+          <li><i class="fas fa-check"></i>Parent supervision included</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ TESTIMONIALS ══ -->
+<section class="testi sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><h2>What Parents Say</h2><p>Real stories from real families</p></div>
+    <div class="t-wrap">
+      <div class="t-track" id="tTrack">
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="t-text">"My son's Quran reading improved dramatically in just 6 weeks! The teachers are incredibly patient and knowledgeable. He looks forward to every class!"</p>
+          <div class="t-auth"><div class="t-av">FA</div><div><div class="t-name">Fatima Ahmed</div><div class="t-loc">London, UK</div></div></div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="t-text">"Excellent teachers and very professional system. The detailed weekly reports help us track our daughter's progress. Best investment for her Islamic education!"</p>
+          <div class="t-auth"><div class="t-av">ZA</div><div><div class="t-name">Zayd Ahmad</div><div class="t-loc">New York, USA</div></div></div>
+        </div>
+        <div class="t-card">
+          <div class="stars">★★★★★</div>
+          <p class="t-text">"The flexible timing is perfect for our busy schedule. The teachers are warm, professional, and really care about our child's progress. Highly recommended!"</p>
+          <div class="t-auth"><div class="t-av">AM</div><div><div class="t-name">Amina Malik</div><div class="t-loc">Toronto, Canada</div></div></div>
+        </div>
+      </div>
+      <button class="t-btn prev" id="tPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <button class="t-btn next" id="tNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FAQ ══ -->
+<section id="faq" class="faq-bg sec">
+  <div class="wrap">
+    <div class="sec-hd rv"><h2>Frequently Asked Questions</h2><p>Everything you need to know</p></div>
+    <div class="faq-inner">
+      <div class="faq-item">
+        <div class="faq-q"><h4>What age can my child start?</h4><span class="faq-ico"><i class="fas fa-chevron-down"></i></span></div>
+        <div class="faq-a"><p>Children can begin from 4 years old. Our programs are specially designed for young learners and gradually progress according to the child's age, confidence, and learning ability.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>How are the classes conducted?</h4><span class="faq-ico"><i class="fas fa-chevron-down"></i></span></div>
+        <div class="faq-a"><p>Classes are conducted one-on-one online with a qualified teacher in a friendly, interactive environment. Each lesson is personalised to match your child's pace, with a focus on clear understanding, engagement, and steady progress.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Can I sit in on my child's class?</h4><span class="faq-ico"><i class="fas fa-chevron-down"></i></span></div>
+        <div class="faq-a"><p>Yes, absolutely. Parents are especially encouraged to attend classes with children aged 4–8 years at the beginning of the course. Parents are also welcome to join any one-on-one session at any time for supervision.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>What if my child misses a class?</h4><span class="faq-ico"><i class="fas fa-chevron-down"></i></span></div>
+        <div class="faq-a"><p>If your child misses a class, you can inform us in advance and the session will be rescheduled. We aim to be flexible and supportive to ensure your child does not miss out on learning.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>How long does it take to complete a course?</h4><span class="faq-ico"><i class="fas fa-chevron-down"></i></span></div>
+        <div class="faq-a"><p>The duration depends on your child's age, learning pace, and consistency. Most students show clear progress within a few weeks, while full course completion may take a few months. We focus on steady understanding rather than rushing.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Do you offer a money-back guarantee?</h4><span class="faq-ico"><i class="fas fa-chevron-down"></i></span></div>
+        <div class="faq-a"><p>Yes. We offer a money-back guarantee for parents who are not satisfied after the initial classes. Your child's comfort and progress are our priority, and we want you to feel confident in choosing our program.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ CTA ══ -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <h2>Ready to Start Your Child's Quran Journey?</h2>
+      <p>Book a free 30-minute trial class with one of our expert teachers. No credit card required.</p>
+      <button class="btn btn-gold btn-lg" onclick="openModal('trialModal')">Book Free Trial Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ NEWSLETTER ══ -->
+<section class="nl sec">
+  <div class="wrap">
+    <div class="nl-inner">
+      <h3>Stay Updated</h3>
+      <p>Get tips on Quranic learning and Islamic education sent to your inbox</p>
+      <form class="nl-form" id="nlForm" action="https://script.google.com/macros/s/AKfycbwGjecXasgG7gCng5mKjiLF1E1gDRz8Ng3BxqSAYBh8wMMnb1tDHFtbNn5qRTwzcZX7/exec" method="POST" target="hidden_iframe" onsubmit="preSubmit('nlForm', null)">
+        <input type="hidden" name="formType" value="newsletter">
+        <label for="nl-email" class="sr-only">Email address</label>
+        <input type="email" id="nl-email" name="email" placeholder="Enter your email" autocomplete="email" required>
+        <button type="submit" class="btn btn-gold">Subscribe</button>
+      </form>
+      <p class="nl-note">We respect your privacy. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ HIDDEN IFRAME FOR SUBMISSION ══ -->
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(this.getAttribute('data-sent')){ handleSuccess(); }"></iframe>
+
+<!-- ═══════════════════════════════════ FOOTER ══ -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-col">
+        <h3><i class="fas fa-book-quran" style="color:var(--gold)"></i> QuranTime</h3>
+        <p>Providing excellence in online Islamic education for children worldwide.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923204450966" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#courses">Our Courses</a></li>
+          <li><a href="#pricing">Pricing Plans</a></li>
+          <li><a href="#whyus">Why Choose Us</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Contact</h4>
+        <p><strong style="color:#fff">Email:</strong> <a href="mailto:info@qurantime.site">info@qurantime.site</a></p>
+        <p style="margin-top:.5rem"><strong style="color:#fff">WhatsApp:</strong> <a href="https://wa.me/923204450966">+92 320 4450966</a></p>
+        <p style="margin-top:.5rem"><a href="javascript:void(0)" onclick="openModal('contactModal')" class="btn btn-gold btn-sm" style="margin-top:.5rem;display:inline-block">Send a Message</a></p>
+      </div>
+      <div class="ft-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">&copy; 2025 QuranTime. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════ MODALS ══ -->
+
+<!-- Trial Modal -->
+<div class="modal" id="trialModal" role="dialog" aria-modal="true" aria-labelledby="trialTitle">
+  <div class="m-bg" onclick="closeModal('trialModal')"></div>
+  <div class="m-box">
+    <button class="m-close" onclick="closeModal('trialModal')" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="m-hd"><h2 id="trialTitle">Book Your Free Trial Class</h2><p>No credit card required · 30 minutes · One-to-one session</p></div>
+    <form id="trialForm" action="https://script.google.com/macros/s/AKfycbwGjecXasgG7gCng5mKjiLF1E1gDRz8Ng3BxqSAYBh8wMMnb1tDHFtbNn5qRTwzcZX7/exec" method="POST" target="hidden_iframe" onsubmit="preSubmit('trialForm', 'trialModal')">
+      <input type="hidden" name="formType" value="trial">
+      <div class="fg"><label for="t-cname">Child's Name *</label><input type="text" id="t-cname" name="child_name" required placeholder="e.g. Ahmed"></div>
+      <div class="fg"><label for="t-pname">Parent's Name *</label><input type="text" id="t-pname" name="parent_name" required placeholder="e.g. Fatima"></div>
+      <div class="fg"><label for="t-whatsapp">WhatsApp Number *</label><input type="tel" id="t-whatsapp" name="whatsapp" required placeholder="+1 234 567 890"></div>
+      <div class="fg"><label for="t-email">Email Address *</label><input type="email" id="t-email" name="email" required placeholder="your@email.com"></div>
+      <div class="fg"><label for="t-phone">Phone Number *</label><input type="tel" id="t-phone" name="phone" required placeholder="+44 123 456 7890"></div>
+      <div class="fg">
+        <label for="t-age">Child's Age *</label>
+        <select id="t-age" name="child_age" required>
+          <option value="">Select age</option>
+          <option>4-5 years</option><option>6-7 years</option>
+          <option>8-10 years</option><option>11-13 years</option><option>14+ years</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="t-course">Preferred Course *</label>
+        <select id="t-course" name="course" required>
+          <option value="">Select course</option>
+          <option>Foundation (Beginners)</option>
+          <option>Quran Understanding</option>
+          <option>Advanced Studies</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Preferred Days *</label>
+        <div class="chk-grp">
+          <label class="chk-lbl"><input type="checkbox" name="days" value="weekday"> Weekdays</label>
+          <label class="chk-lbl"><input type="checkbox" name="days" value="weekend"> Weekends</label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">Confirm Trial Booking</button>
+    </form>
+  </div>
+</div>
+
+<!-- Enroll Modal -->
+<div class="modal" id="enrollModal" role="dialog" aria-modal="true" aria-labelledby="enrollTitle">
+  <div class="m-bg" onclick="closeModal('enrollModal')"></div>
+  <div class="m-box">
+    <button class="m-close" onclick="closeModal('enrollModal')" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="m-hd"><h2 id="enrollTitle">Enroll in <span id="planLabel"></span> Plan</h2><p>Secure your spot and start learning today</p></div>
+    <form id="enrollForm" action="https://script.google.com/macros/s/AKfycbwGjecXasgG7gCng5mKjiLF1E1gDRz8Ng3BxqSAYBh8wMMnb1tDHFtbNn5qRTwzcZX7/exec" method="POST" target="hidden_iframe" onsubmit="preSubmit('enrollForm', 'enrollModal')">
+      <input type="hidden" name="formType" value="enroll">
+      <div class="fg"><label for="e-pname">Parent's Name *</label><input type="text" id="e-pname" name="parent_name" required></div>
+      <div class="fg"><label for="e-whatsapp">WhatsApp Number *</label><input type="tel" id="e-whatsapp" name="whatsapp" required placeholder="+1 234 567 890"></div>
+      <div class="fg"><label for="e-email">Email Address *</label><input type="email" id="e-email" name="email" required></div>
+      <div class="fg"><label for="e-phone">Phone Number *</label><input type="tel" id="e-phone" name="phone" required></div>
+      <div class="fg">
+        <label for="e-pay">Payment Method *</label>
+        <select id="e-pay" name="payment_method" required>
+          <option value="">Select payment method</option>
+          <option>Credit/Debit Card</option><option>PayPal</option><option>Bank Transfer</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">Complete Enrollment</button>
+    </form>
+  </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="m-bg" onclick="closeModal('contactModal')"></div>
+  <div class="m-box">
+    <button class="m-close" onclick="closeModal('contactModal')" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="m-hd"><h2 id="contactTitle">Get in Touch</h2><p>We'd love to hear from you</p></div>
+    <form id="contactForm" action="https://script.google.com/macros/s/AKfycbwGjecXasgG7gCng5mKjiLF1E1gDRz8Ng3BxqSAYBh8wMMnb1tDHFtbNn5qRTwzcZX7/exec" method="POST" target="hidden_iframe" onsubmit="preSubmit('contactForm', 'contactModal')">
+      <input type="hidden" name="formType" value="contact">
+      <div class="fg"><label for="c-name">Your Name *</label><input type="text" id="c-name" name="name" required></div>
+      <div class="fg"><label for="c-whatsapp">WhatsApp Number *</label><input type="tel" id="c-whatsapp" name="whatsapp" required placeholder="+1 234 567 890"></div>
+      <div class="fg"><label for="c-email">Email Address *</label><input type="email" id="c-email" name="email" required></div>
+      <div class="fg"><label for="c-sub">Subject *</label><input type="text" id="c-sub" name="subject" required></div>
+      <div class="fg"><label for="c-msg">Message *</label><textarea id="c-msg" name="message" required rows="5" placeholder="Tell us what's on your mind..."></textarea></div>
+      <button type="submit" class="btn btn-gold btn-block">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<!-- Notification -->
+<div class="notif" id="notif" role="status" aria-live="polite">
+  <div class="notif-inner"><i class="fas fa-check-circle"></i><span id="notifTxt"></span></div>
+</div>
+
+<script>
+/* ─── HEADER ─────────────────────────────── */
+const hdr = document.getElementById('hdr');
+const hamburger = document.getElementById('hamburger');
+const navList = document.getElementById('navList');
+
+window.addEventListener('scroll', () => {
+  hdr.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive:true});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navList.classList.toggle('open');
+  document.body.style.overflow = navList.classList.contains('open') ? 'hidden' : '';
+});
+
+navList.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    navList.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav')) {
+    hamburger.classList.remove('open');
+    navList.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+
+/* ─── SMOOTH SCROLL ──────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const tgt = document.querySelector(a.getAttribute('href'));
+    if (!tgt) return;
+    e.preventDefault();
+    const top = tgt.getBoundingClientRect().top + window.scrollY - hdr.offsetHeight - 16;
+    window.scrollTo({top, behavior:'smooth'});
+  });
+});
+
+/* ─── MODALS ─────────────────────────────── */
+function openModal(id, plan) {
+  if (plan) document.getElementById('planLabel').textContent = plan;
+  const m = document.getElementById(id);
+  
+  // Reset its button just in case
+  const btn = m.querySelector('[type=submit]');
+  if (btn) {
+    if (id === 'trialModal') btn.textContent = 'Confirm Trial Booking';
+    else if (id === 'enrollModal') btn.textContent = 'Complete Enrollment';
+    else if (id === 'contactModal') btn.textContent = 'Send Message';
+    btn.disabled = false;
+  }
+
+  m.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('on');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal.on').forEach(m => closeModal(m.id));
+});
+
+/* ─── FORMS ──────────────────────────────── */
+// REPLACE THIS URL with your latest Version Google Apps Script Web App URL
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwGjecXasgG7gCng5mKjiLF1E1gDRz8Ng3BxqSAYBh8wMMnb1tDHFtbNn5qRTwzcZX7/exec';
+
+let lastModal = null;
+
+function preSubmit(formId, modalId) {
+  const form = document.getElementById(formId);
+  const btn = form.querySelector('[type=submit]');
+  btn.textContent = 'Processing...';
+  btn.disabled = true;
+  lastModal = modalId;
+  
+  // Set flag for the iframe onload handler
+  document.getElementById('hidden_iframe').setAttribute('data-sent', 'true');
+  
+  // Update the action with the latest URL every time just in case
+  form.action = SCRIPT_URL;
+}
+function handleSuccess() {
+  const iframe = document.getElementById('hidden_iframe');
+  if (!iframe.getAttribute('data-sent')) return; // Extra check
+  iframe.removeAttribute('data-sent');
+  
+  let successMsg = 'Successful! Our representative will contact you on your WhatsApp shortly.';
+  
+  // Find the active form and clean up
+  const activeForms = document.querySelectorAll('form');
+  activeForms.forEach(f => {
+    const b = f.querySelector('[type=submit]');
+    if (b && b.disabled) { // Only reset the one that was just submitting
+      if (f.id === 'nlForm') {
+        b.textContent = 'Subscribe';
+        successMsg = '✅ Successfully Subscribed to Newsletter!';
+      }
+      else if (f.id === 'contactForm') b.textContent = 'Send Message';
+      else if (f.id === 'enrollForm') b.textContent = 'Complete Enrollment';
+      else b.textContent = 'Confirm Trial Booking';
+      b.disabled = false;
+    }
+  });
+
+  notify(successMsg);
+  if (lastModal) closeModal(lastModal);
+  
+  // Reset all forms
+  activeForms.forEach(f => f.reset());
+}
+
+// These are now handled by preSubmit and the iframe onload
+function handleTrial(e) {}
+function handleEnroll(e) {}
+function handleContact(e) {}
+function handleNL(e) {}
+
+/* ─── NOTIFICATION ───────────────────────── */
+let notifTimer;
+function notify(msg) {
+  const el = document.getElementById('notif');
+  document.getElementById('notifTxt').textContent = msg;
+  el.classList.add('on');
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => el.classList.remove('on'), 4000);
+}
+
+/* ─── COUNTER ANIMATION ──────────────────── */
+const counters = document.querySelectorAll('[data-target]');
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.target, dur = 1800;
+    const step = target / (dur / 16);
+    let cur = 0;
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = Math.floor(cur);
+      if (cur >= target) clearInterval(t);
+    }, 16);
+    cObs.unobserve(el);
+  });
+}, {threshold:.5});
+counters.forEach(c => cObs.observe(c));
+
+/* ─── SCROLL REVEAL ──────────────────────── */
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('show'); rvObs.unobserve(en.target); }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+/* ─── TESTIMONIAL CAROUSEL ───────────────── */
+const track = document.getElementById('tTrack');
+const slides = track.children.length;
+let idx = 0;
+function goTo(n) {
+  idx = (n + slides) % slides;
+  track.style.transform = `translateX(-${idx * 100}%)`;
+}
+document.getElementById('tPrev').addEventListener('click', () => goTo(idx - 1));
+document.getElementById('tNext').addEventListener('click', () => goTo(idx + 1));
+setInterval(() => goTo(idx + 1), 5000);
+
+/* ─── FAQ ────────────────────────────────── */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
